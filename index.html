@@ -303,62 +303,62 @@
     © 2026 Benji Radio Tendencia Digital. Todos los derechos reservados.
   </footer>
 
-  <audio id="radioAudio" preload="none" crossorigin="anonymous"></audio>
+ <audio id="radioAudio" preload="none"></audio>
 
-  <script>
-    const WORKER_STREAM_URL = "https://workers.dev";
+    <script>
+      const WORKER_STREAM_URL = "https://stream.zeno.fm/w2fyww9lyfetv";
 
-    const audio = document.getElementById("radioAudio");
-    const playBtn = document.getElementById("playBtn");
-    const statusText = document.getElementById("statusText");
-    const equalizer = document.getElementById("equalizer");
-    let isPlaying = false;
+      const audio = document.getElementById("radioAudio");
+      const playBtn = document.getElementById("playBtn");
+      const statusText = document.getElementById("statusText");
+      const equalizer = document.getElementById("equalizer");
+      let isPlaying = false;
 
-    audio.volume = 0.9;
+      audio.volume = 0.9;
 
-    async function toggleRadio() {
-      if (!isPlaying) {
-        statusText.textContent = "Conectando señal en vivo...";
-        audio.src = ${WORKER_STREAM_URL}?t=${Date.now()};
-        
-        try {
-          await audio.play();
-          isPlaying = true;
-          playBtn.innerHTML = "⏸️ PAUSAR SEÑAL";
-          playBtn.classList.add("active");
-          equalizer.classList.add("playing");
-          statusText.textContent = "Reproduciendo en vivo";
-        } catch (err) {
-          console.error(err);
-          statusText.textContent = "No se pudo iniciar. Verifica tu señal o recarga.";
+      async function toggleRadio() {
+        if (!isPlaying) {
+          statusText.textContent = "Conectando señal en vivo...";
+          audio.src = ${WORKER_STREAM_URL}?t=${Date.now()};
+
+          try {
+            await audio.play();
+            isPlaying = true;
+            playBtn.innerHTML = "⏸️ PAUSAR SEÑAL";
+            playBtn.classList.add("active");
+            equalizer.classList.add("playing");
+            statusText.textContent = "Reproduciendo en vivo";
+          } catch (err) {
+            console.error(err);
+            statusText.textContent = "No se pudo iniciar. Verifica tu señal o recarga.";
+            resetUI();
+          }
+        } else {
+          audio.pause();
+          audio.src = "";
+          resetUI();
+          statusText.textContent = "Transmisión pausada";
+        }
+      }
+
+      function changeVolume(val) {
+        audio.volume = val;
+      }
+
+      function resetUI() {
+        isPlaying = false;
+        playBtn.innerHTML = "▶️ ESCUCHAR EN VIVO";
+        playBtn.classList.remove("active");
+        equalizer.classList.remove("playing");
+      }
+
+      audio.addEventListener("error", () => {
+        if (isPlaying) {
+          statusText.textContent = "Señal interrumpida. Pulsa para reconectar.";
           resetUI();
         }
-      } else {
-        audio.pause();
-        audio.src = "";
-        resetUI();
-        statusText.textContent = "Transmisión pausada";
-      }
-    }
-
-    function changeVolume(val) {
-      audio.volume = val;
-    }
-
-    function resetUI() {
-      isPlaying = false;
-      playBtn.innerHTML = "▶️ ESCUCHAR EN VIVO";
-      playBtn.classList.remove("active");
-      equalizer.classList.remove("playing");
-    }
-
-    audio.addEventListener("error", () => {
-      if (isPlaying) {
-        statusText.textContent = "Señal interrumpida. Pulsa para reconectar.";
-        resetUI();
-      }
-    });
-  </script>
+      });
+    </script>
 
 </body>
 </html>
