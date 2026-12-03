@@ -91,9 +91,9 @@
             background: var(--bg-card);
             border: 1px solid rgba(0, 240, 255, 0.3);
             border-radius: 24px;
-            padding: 35px 25px;
-            width: 90%;
-            max-width: 500px;
+            padding: 30px 20px;
+            width: 92%;
+            max-width: 600px;
             text-align: center;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(217, 38, 255, 0.2);
             margin: 20px 0;
@@ -110,7 +110,7 @@
             font-size: 0.8rem;
             font-weight: 700;
             letter-spacing: 1px;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             border: 1px solid rgba(255, 42, 109, 0.4);
         }
 
@@ -122,49 +122,13 @@
             animation: pulse 1.5s infinite;
         }
 
-        .equalizer {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 6px;
-            height: 45px;
-            margin: 20px 0;
-        }
-
-        .bar {
-            width: 6px;
-            height: 12px;
-            border-radius: 3px;
-            background: linear-gradient(to top, var(--neon-magenta), var(--neon-cyan));
-            transition: height 0.2s ease;
-        }
-
-        .playing .bar {
-            animation: equalize 0.8s infinite alternate;
-        }
-
-        .playing .bar:nth-child(2) { animation-delay: 0.2s; }
-        .playing .bar:nth-child(3) { animation-delay: 0.4s; }
-        .playing .bar:nth-child(4) { animation-delay: 0.1s; }
-        .playing .bar:nth-child(5) { animation-delay: 0.5s; }
-        .playing .bar:nth-child(6) { animation-delay: 0.3s; }
-        .playing .bar:nth-child(7) { animation-delay: 0.6s; }
-
-        /* Reproductor nativo estilizado */
-        .native-player-wrap {
-            margin-top: 15px;
-            padding: 8px;
-            border-radius: 50px;
-            background: linear-gradient(90deg, var(--neon-magenta), var(--neon-cyan));
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
-        }
-
-        audio {
-            width: 100%;
-            height: 45px;
-            border-radius: 50px;
-            display: block;
-            outline: none;
+        .zeno-wrapper {
+            margin-top: 20px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+            background: #000;
         }
 
         .social-section {
@@ -210,11 +174,6 @@
             100% { opacity: 1; transform: scale(1); }
         }
 
-        @keyframes equalize {
-            0% { height: 10px; }
-            100% { height: 42px; }
-        }
-
         @media (max-width: 600px) {
             .hero-main { font-size: 1.8rem; }
             .tagline-top { font-size: 1.2rem; }
@@ -244,20 +203,10 @@
         </div>
         
         <h2 style="font-size: 1.2rem; margin-bottom: 5px;">Benji Radio Tendencia Digital</h2>
-        <p style="color: var(--text-gray); font-size: 0.85rem;">Dale ▶️ para escuchar la transmisión</p>
+        <p style="color: var(--text-gray); font-size: 0.85rem;">Música que deja huella</p>
 
-        <div class="equalizer" id="equalizer">
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-        </div>
-
-        <div class="native-player-wrap">
-            <audio id="radioAudio" controls preload="none" src="https://zeno.fm"></audio>
+        <div class="zeno-wrapper">
+            <iframe src="https://zeno.fm" width="100%" height="250" frameborder="0" scrolling="no" allow="autoplay"></iframe>
         </div>
     </main>
 
@@ -271,17 +220,5 @@
         &copy; 2026 Benji Radio Tendencia Digital. Todos los derechos reservados.
     </footer>
 
-    <script>
-        const audio = document.getElementById('radioAudio');
-        const equalizer = document.getElementById('equalizer');
-
-        audio.addEventListener('play', () => {
-            equalizer.classList.add('playing');
-        });
-
-        audio.addEventListener('pause', () => {
-            equalizer.classList.remove('playing');
-        });
-    </script>
 </body>
 </html>
