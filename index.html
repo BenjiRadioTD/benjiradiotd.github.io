@@ -35,7 +35,6 @@
             align-items: center;
         }
 
-        /* Header y Logo */
         header {
             width: 100%;
             max-width: 1100px;
@@ -50,9 +49,9 @@
             border-radius: 50%;
             border: 3px solid var(--neon-magenta);
             box-shadow: 0 0 25px rgba(217, 38, 255, 0.6), 0 0 15px rgba(0, 240, 255, 0.4);
+            display: inline-block;
         }
 
-        /* Hero / Eslogan */
         .hero {
             text-align: center;
             padding: 15px 20px;
@@ -88,7 +87,6 @@
             margin: 15px 0;
         }
 
-        /* Reproductor en Vivo */
         .player-card {
             background: var(--bg-card);
             border: 1px solid rgba(0, 240, 255, 0.3);
@@ -125,7 +123,6 @@
             animation: pulse 1.5s infinite;
         }
 
-        /* Ecualizador animado */
         .equalizer {
             display: flex;
             justify-content: center;
@@ -175,9 +172,15 @@
             box-shadow: 0 0 30px rgba(217, 38, 255, 0.8);
         }
 
-        /* Control de volumen */
+        #statusText {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: var(--neon-cyan);
+            min-height: 20px;
+        }
+
         .volume-control {
-            margin-top: 25px;
+            margin-top: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -191,7 +194,6 @@
             cursor: pointer;
         }
 
-        /* Sección Social / Contacto */
         .social-section {
             margin: 30px 0 50px;
             display: flex;
@@ -249,6 +251,7 @@
 <body>
 
     <header>
+        <!-- SI TU IMAGEN ES .jpg EN VEZ DE .png, CAMBIA logo.png POR logo.jpg AQUÍ ABAJO -->
         <img src="logo.png" alt="Benji Radio Tendencia Digital" class="logo-img">
     </header>
 
@@ -281,12 +284,8 @@
             <div class="bar"></div>
         </div>
 
-        <audio id="radioStream" preload="none">
-            <source src="https://zeno.fm" type="audio/mpeg">
-            Tu navegador no soporta el reproductor de audio.
-        </audio>
-
         <button class="play-btn" id="playBtn" onclick="togglePlay()">▶️ Escuchar Ahora</button>
+        <div id="statusText"></div>
 
         <div class="volume-control">
             <span>🔈</span>
@@ -306,18 +305,20 @@
     </footer>
 
     <script>
-        const audio = document.getElementById('radioStream');
+        const streamUrl = "https://zeno.fm";
+        let audio = new Audio();
         const playBtn = document.getElementById('playBtn');
         const equalizer = document.getElementById('equalizer');
+        const statusText = document.getElementById('statusText');
         let isPlaying = false;
 
         function togglePlay() {
             if (isPlaying) {
                 audio.pause();
+                audio.src = "";
                 playBtn.innerHTML = '▶️ Escuchar Ahora';
                 equalizer.classList.remove('playing');
+                statusText.innerText = "";
                 isPlaying = false;
             } else {
-                audio.load();
-                audio.play().then(() => {
-                    playBtn.innerHTML = '⏸️ Pausar Radio';
+                statusText.innerText = "Conectando con cabina...";
