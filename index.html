@@ -39,48 +39,23 @@
         header {
             width: 100%;
             max-width: 1100px;
-            padding: 30px 20px;
+            padding: 30px 20px 10px;
             text-align: center;
         }
 
-        .logo-badge {
-            display: inline-block;
-            padding: 15px 30px;
-            background: rgba(18, 13, 36, 0.9);
-            border: 2px solid var(--neon-magenta);
-            border-radius: 16px;
-            box-shadow: 0 0 20px rgba(217, 38, 255, 0.4), inset 0 0 15px rgba(0, 240, 255, 0.2);
-            margin-bottom: 20px;
-        }
-
-        .logo-b {
-            font-size: 3rem;
-            font-weight: 900;
-            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta), var(--neon-orange));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1;
-        }
-
-        .logo-title {
-            font-size: 1.8rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            margin-top: 5px;
-        }
-
-        .logo-subtitle {
-            font-size: 0.75rem;
-            color: var(--neon-cyan);
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            font-weight: 700;
+        .logo-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--neon-magenta);
+            box-shadow: 0 0 25px rgba(217, 38, 255, 0.6), 0 0 15px rgba(0, 240, 255, 0.4);
         }
 
         /* Hero / Eslogan */
         .hero {
             text-align: center;
-            padding: 20px;
+            padding: 15px 20px;
             max-width: 800px;
         }
 
@@ -274,11 +249,7 @@
 <body>
 
     <header>
-        <div class="logo-badge">
-            <div class="logo-b">B</div>
-            <div class="logo-title">BENJI</div>
-            <div class="logo-subtitle">Radio • Tendencia Digital</div>
-        </div>
+        <img src="logo.png" alt="Benji Radio Tendencia Digital" class="logo-img">
     </header>
 
     <section class="hero">
@@ -310,7 +281,6 @@
             <div class="bar"></div>
         </div>
 
-        <!-- REEMPLAZA EL ENLACE EN src="..." CON TU URL DE STREAMING (EJ. ZENO.FM) -->
         <audio id="radioStream" preload="none">
             <source src="https://zeno.fm" type="audio/mpeg">
             Tu navegador no soporta el reproductor de audio.
@@ -326,3 +296,28 @@
     </main>
 
     <section class="social-section">
+        <a href="#" class="social-btn" target="_blank">📘 Facebook</a>
+        <a href="#" class="social-btn" target="_blank">💬 WhatsApp Cabina</a>
+        <a href="#" class="social-btn" target="_blank">🎙️ Nuestros Podcasts</a>
+    </section>
+
+    <footer>
+        &copy; 2026 Benji Radio Tendencia Digital. Todos los derechos reservados.
+    </footer>
+
+    <script>
+        const audio = document.getElementById('radioStream');
+        const playBtn = document.getElementById('playBtn');
+        const equalizer = document.getElementById('equalizer');
+        let isPlaying = false;
+
+        function togglePlay() {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.innerHTML = '▶️ Escuchar Ahora';
+                equalizer.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                audio.load();
+                audio.play().then(() => {
+                    playBtn.innerHTML = '⏸️ Pausar Radio';
