@@ -3,66 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="referrer" content="no-referrer">
     <title>Benji Radio | Tendencia Digital - Solo Música Oldie</title>
     <link href="https://googleapis.com" rel="stylesheet">
-    <script>
-        const sources = [
-            "https://zeno.fm",
-            "https://zeno.fm",
-            "https://zeno.fm"
-        ];
-        let isPlaying = false;
-
-        function togglePlay() {
-            const audio = document.getElementById('radioPlayer');
-            const playBtn = document.getElementById('playBtn');
-            const equalizer = document.getElementById('equalizer');
-            const statusText = document.getElementById('statusText');
-
-            if (isPlaying) {
-                audio.pause();
-                audio.removeAttribute('src');
-                audio.load();
-                playBtn.innerHTML = '▶️ Escuchar Ahora';
-                equalizer.classList.remove('playing');
-                statusText.innerText = "Transmisión pausada";
-                isPlaying = false;
-            } else {
-                statusText.innerText = "Conectando con cabina...";
-                audio.volume = document.getElementById('volumeSlider').value;
-                tryPlay(0);
-            }
-        }
-
-        function tryPlay(index) {
-            const audio = document.getElementById('radioPlayer');
-            const playBtn = document.getElementById('playBtn');
-            const equalizer = document.getElementById('equalizer');
-            const statusText = document.getElementById('statusText');
-
-            if (index >= sources.length) {
-                statusText.innerText = "⚠️ El navegador bloqueó el flujo directo. Abre el reproductor externo.";
-                return;
-            }
-
-            audio.src = sources[index];
-            audio.load();
-            audio.play().then(() => {
-                playBtn.innerHTML = '⏸️ Pausar Radio';
-                equalizer.classList.add('playing');
-                statusText.innerText = "🔴 En vivo • Sonando ahora";
-                isPlaying = true;
-            }).catch(() => {
-                tryPlay(index + 1);
-            });
-        }
-
-        function changeVolume(val) {
-            const audio = document.getElementById('radioPlayer');
-            if (audio) audio.volume = val;
-        }
-    </script>
     <style>
         :root {
             --bg-dark: #070510;
@@ -117,31 +59,27 @@
             border: 1px solid rgba(255, 42, 109, 0.4);
         }
         .dot { width: 8px; height: 8px; background-color: #ff2a6d; border-radius: 50%; animation: pulse 1.5s infinite; }
-        .equalizer { display: flex; justify-content: center; align-items: center; gap: 6px; height: 50px; margin: 20px 0; }
+        .equalizer { display: flex; justify-content: center; align-items: center; gap: 6px; height: 50px; margin: 20px 0 25px; }
         .bar {
-            width: 6px; height: 14px; border-radius: 3px;
+            width: 6px; border-radius: 3px;
             background: linear-gradient(to top, var(--neon-magenta), var(--neon-cyan));
-            transition: height 0.2s ease;
+            animation: equalize 0.9s infinite alternate;
         }
-        .playing .bar { animation: equalize 0.8s infinite alternate; }
-        .playing .bar:nth-child(2) { animation-delay: 0.2s; }
-        .playing .bar:nth-child(3) { animation-delay: 0.4s; }
-        .playing .bar:nth-child(4) { animation-delay: 0.1s; }
-        .playing .bar:nth-child(5) { animation-delay: 0.5s; }
-        .playing .bar:nth-child(6) { animation-delay: 0.3s; }
-        .playing .bar:nth-child(7) { animation-delay: 0.6s; }
-        .play-btn {
+        .bar:nth-child(2) { animation-delay: 0.2s; }
+        .bar:nth-child(3) { animation-delay: 0.4s; }
+        .bar:nth-child(4) { animation-delay: 0.1s; }
+        .bar:nth-child(5) { animation-delay: 0.5s; }
+        .bar:nth-child(6) { animation-delay: 0.3s; }
+        .bar:nth-child(7) { animation-delay: 0.6s; }
+        .listen-btn {
+            display: inline-block; width: 100%; max-width: 340px; text-decoration: none;
             background: linear-gradient(90deg, var(--neon-magenta), var(--neon-cyan));
-            border: none; color: #070510; font-size: 1.2rem; font-weight: 900;
-            padding: 16px 40px; border-radius: 50px; cursor: pointer;
-            text-transform: uppercase; letter-spacing: 1px;
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
-            transition: transform 0.2s, box-shadow 0.2s; margin-top: 10px;
+            color: #070510; font-size: 1.15rem; font-weight: 900;
+            padding: 18px 30px; border-radius: 50px; text-transform: uppercase;
+            letter-spacing: 1px; box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        .play-btn:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(217, 38, 255, 0.8); }
-        #statusText { margin-top: 14px; font-size: 0.85rem; color: var(--neon-cyan); min-height: 20px; font-weight: 700; }
-        .volume-control { margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--text-gray); font-size: 0.9rem; }
-        input[type="range"] { accent-color: var(--neon-cyan); cursor: pointer; }
+        .listen-btn:hover { transform: scale(1.04); box-shadow: 0 0 35px rgba(217, 38, 255, 0.8); }
         .social-section { margin: 30px 0 50px; display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; padding: 0 20px; }
         .social-btn {
             text-decoration: none; color: var(--text-white);
@@ -176,18 +114,11 @@
         </div>
         <h2 style="font-size: 1.2rem; margin-bottom: 5px;">Benji Radio Tendencia Digital</h2>
         <p style="color: var(--text-gray); font-size: 0.85rem;">Música que deja huella</p>
-        <div class="equalizer" id="equalizer">
+        <div class="equalizer">
             <div class="bar"></div><div class="bar"></div><div class="bar"></div>
             <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
         </div>
-        <audio id="radioPlayer" preload="none"></audio>
-        <button class="play-btn" id="playBtn" onclick="togglePlay()">▶️ Escuchar Ahora</button>
-        <div id="statusText">Listo para conectar</div>
-        <div class="volume-control">
-            <span>🔈</span>
-            <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.8" onchange="changeVolume(this.value)">
-            <span>🔊</span>
-        </div>
+        <a href="https://zeno.fm" target="_blank" rel="noopener noreferrer" class="listen-btn">▶️ Escuchar en Vivo</a>
     </main>
     <section class="social-section">
         <a href="#" class="social-btn" target="_blank">📘 Facebook</a>
