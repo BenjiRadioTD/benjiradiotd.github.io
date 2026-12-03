@@ -7,43 +7,60 @@
     <title>Benji Radio | Tendencia Digital - Solo Música Oldie</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <script>
-        const streamUrl = "https://zeno.fm";
-        let audio = null;
+        const sources = [
+            "https://zeno.fm",
+            "https://zeno.fm",
+            "https://zeno.fm"
+        ];
         let isPlaying = false;
 
         function togglePlay() {
+            const audio = document.getElementById('radioPlayer');
             const playBtn = document.getElementById('playBtn');
             const equalizer = document.getElementById('equalizer');
             const statusText = document.getElementById('statusText');
 
-            if (isPlaying && audio) {
+            if (isPlaying) {
                 audio.pause();
-                audio.src = "";
-                audio = null;
+                audio.removeAttribute('src');
+                audio.load();
                 playBtn.innerHTML = '▶️ Escuchar Ahora';
                 equalizer.classList.remove('playing');
                 statusText.innerText = "Transmisión pausada";
                 isPlaying = false;
             } else {
                 statusText.innerText = "Conectando con cabina...";
-                audio = new Audio(streamUrl);
                 audio.volume = document.getElementById('volumeSlider').value;
-
-                audio.play().then(() => {
-                    playBtn.innerHTML = '⏸️ Pausar Radio';
-                    equalizer.classList.add('playing');
-                    statusText.innerText = "🔴 En vivo • Sonando ahora";
-                    isPlaying = true;
-                }).catch(err => {
-                    statusText.innerText = "⚠️ Error de conexión: " + err.message;
-                });
+                tryPlay(0);
             }
         }
 
-        function changeVolume(val) {
-            if (audio) {
-                audio.volume = val;
+        function tryPlay(index) {
+            const audio = document.getElementById('radioPlayer');
+            const playBtn = document.getElementById('playBtn');
+            const equalizer = document.getElementById('equalizer');
+            const statusText = document.getElementById('statusText');
+
+            if (index >= sources.length) {
+                statusText.innerText = "⚠️ El navegador bloqueó el flujo directo. Abre el reproductor externo.";
+                return;
             }
+
+            audio.src = sources[index];
+            audio.load();
+            audio.play().then(() => {
+                playBtn.innerHTML = '⏸️ Pausar Radio';
+                equalizer.classList.add('playing');
+                statusText.innerText = "🔴 En vivo • Sonando ahora";
+                isPlaying = true;
+            }).catch(() => {
+                tryPlay(index + 1);
+            });
+        }
+
+        function changeVolume(val) {
+            const audio = document.getElementById('radioPlayer');
+            if (audio) audio.volume = val;
         }
     </script>
     <style>
@@ -163,6 +180,7 @@
             <div class="bar"></div><div class="bar"></div><div class="bar"></div>
             <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
         </div>
+        <audio id="radioPlayer" preload="none"></audio>
         <button class="play-btn" id="playBtn" onclick="togglePlay()">▶️ Escuchar Ahora</button>
         <div id="statusText">Listo para conectar</div>
         <div class="volume-control">
