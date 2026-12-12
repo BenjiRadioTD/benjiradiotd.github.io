@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benji Radio - Tendencia Digital</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#050816;color:#fff;text-align:center;overflow-x:hidden}
+.bg{position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,#7b2ff7 0%,#12083a 45%,#02020a 100%);z-index:-2}
+.beams{position:fixed;inset:0;background:repeating-conic-gradient(from 180deg at 50% -10%,rgba(0,255,255,.25) 0 6deg,transparent 6deg 14deg,rgba(255,0,180,.22) 14deg 20deg,transparent 20deg 28deg,rgba(120,80,255,.25) 28deg 34deg,transparent 34deg 42deg);z-index:-1;opacity:.9}
+.wrap{max-width:520px;margin:0 auto;padding:18px 14px 40px}
+.logo{width:96%;max-width:500px;border-radius:22px;box-shadow:0 0 40px #00e5ff,0 0 80px #ff00a8;display:block;margin:8px auto 10px}
+.live{display:inline-block;background:#ff004c;padding:8px 18px;border-radius:999px;font-weight:900;letter-spacing:2px}
+h1{font-size:26px;margin:14px 0 4px}p{color:#cbd5ff;margin:6px 0 16px}
+.player{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:18px}
+button.play{width:96px;height:96px;border-radius:50%;border:none;font-size:38px;background:linear-gradient(135deg,#00e5ff,#ff00a8);color:#fff;box-shadow:0 0 30px #00e5ff;cursor:pointer}
+a.btn{display:block;text-decoration:none;color:#fff;font-weight:900;padding:15px;border-radius:16px;margin:12px 0}
+.fb{background:#1877f2}.wa{background:#22c55e}.sp{background:#1db954;color:#000}
+.card{background:rgba(255,255,255,.08);border-radius:18px;padding:14px;margin:12px 0;text-align:left}
+.card b{font-size:17px}.card span{color:#cbd5ff;font-size:13px}
+audio{width:100%;margin-top:12px}
+</style></head><body><div class="bg"></div><div class="beams"></div><div class="wrap">
+<img class="logo" src="logo.png" alt="BENJI RADIO - TENDENCIA DIGITAL" onerror="this.style.display='none'">
+<div class="live">RADIO EN VIVO</div>
+<h1>BENJI RADIO</h1>
+<p>LOS CLASICOS NUNCA PASAN DE MODA, AQUI VIVEN</p>
+<div class="player"><button class="play" onclick="var a=document.getElementById('r');if(a.paused){a.play();this.textContent='⏸'}else{a.pause();this.textContent='▶'}">▶</button><div style="margin-top:10px;font-weight:900">EN VIVO - A TODO VOLUMEN</div>
+<audio id="r" controls preload="none"><source src="https://stream.zeno.fm/w2fyww9lyfetv" type="audio/mpeg"></audio></div>
+<a class="btn fb" href="https://www.facebook.com/profile.php?id=61592608445866" target="_blank" rel="noopener">Facebook - Benji Radio</a>
+<a class="btn wa" href="https://wa.me/525544545117" target="_blank" rel="noopener">WhatsApp Cabina +52 55 4454 5117</a>
+<h2 style="margin-top:22px">Podcasts</h2>
+<div class="card"><b>Meditaciones Satanicas</b><br><span>Musica para conectar y meditar, por Benji Radio</span><br><a class="btn sp" href="https://open.spotify.com/show/5WYhrCghUJvRafcrpV11A6" target="_blank" rel="noopener">Escuchar en Spotify</a></div>
+<div class="card"><b>La Tremenda Corte con el Juez y Tres Patines</b><br><span>Escuchar en Spotify - por Benji Radio</span><br><a class="btn sp" href="https://open.spotify.com/show/3FPyxma4MnDU4mtbZsuHQZ" target="_blank" rel="noopener">Escuchar en Spotify</a></div>
+<p style="font-size:12px;opacity:.7">Benji Radio - Tendencia Digital - Solo Musica Oldie</p>
+</div></body></html>
